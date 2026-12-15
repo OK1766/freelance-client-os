@@ -3,7 +3,7 @@ name: Build gate
 on:
   pull_request:
   push:
-    branches: [master, cursor/deploy-pages-gate-1cc4]
+    branches: [master]
 
 concurrency:
   group: build-gate-${{ github.ref }}
