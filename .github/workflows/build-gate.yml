@@ -3,7 +3,7 @@ name: Build gate
 on:
   pull_request:
   push:
-    branches: [master]
+    branches: [master, cursor/deploy-pages-gate-1cc4]
 
 concurrency:
   group: build-gate-${{ github.ref }}
@@ -50,7 +50,11 @@ jobs:
     name: Deploy GitHub Pages
     runs-on: ubuntu-latest
     needs: gate
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    # TEMP mutation test: allow this branch so a failed gate skips deploy via needs: gate
+    if: >-
+      github.event_name == 'push' && (
+      github.ref == 'refs/heads/master' ||
+      github.ref == 'refs/heads/cursor/deploy-pages-gate-1cc4')
     concurrency:
       group: pages
       cancel-in-progress: false
