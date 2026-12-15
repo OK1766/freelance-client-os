@@ -31,11 +31,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install parse5 (not saved to repo)
-        run: npm install --no-save parse5
+      - name: Install parse deps (not saved to repo)
+        run: npm install --no-save parse5 linkedom
 
       - name: Static site build gate
         run: node scripts/build-gate.mjs
+
+      - name: Product JSON-LD (merchant listings)
+        run: node scripts/ci_product_jsonld.mjs
 
       - name: Secret scan
         run: python3 scripts/secret_scan.py
