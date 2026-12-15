@@ -1,0 +1,41 @@
+name: Build gate
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+concurrency:
+  group: build-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-gate:
+    name: parse / links / secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install parse5 (not saved to repo)
+        run: npm install --no-save parse5
+
+      - name: Static site build gate
+        run: node scripts/build-gate.mjs
+
+      - name: Secret scan
+        run: python3 scripts/secret_scan.py
